@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultra Player</title>
+
+<style>
+    body {
+        margin: 0;
+        background: black;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial;
+    }
+
+    .bg {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(20px) brightness(0.4);
+        z-index: 1;
+    }
+
+    .container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 420px;
+        height: 100vh;
+        margin: auto;
+        overflow: hidden;
+        cursor: pointer;
+    }
+
+    .container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.8s ease;
+    }
+
+    .play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90px;
+        height: 90px;
+        background: rgba(0,0,0,0.6);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+        animation: pulse 1.5s infinite;
+    }
+
+    .play-btn:after {
+        content: '';
+        border-left: 28px solid white;
+        border-top: 18px solid transparent;
+        border-bottom: 18px solid transparent;
+        margin-left: 6px;
+    }
+
+    .counter {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        color: white;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+
+    @keyframes pulse {
+        0% { transform: translate(-50%, -50%) scale(1); }
+        50% { transform: translate(-50%, -50%) scale(1.1); }
+        100% { transform: translate(-50%, -50%) scale(1); }
+    }
+</style>
+
+</head>
+
+<body>
+
+<img id="bg" class="bg">
+
+<div class="container" onclick="goLink()">
+    <img id="slider">
+    <div class="play-btn"></div>
+    <div class="counter" id="clickCount">Clicks: 0</div>
+</div>
+
+<script>
+    const images = [
+        "8c02c6252b7d1755c241f2da6d239d74.jpg",
+        "27b1a5d0a4775912ff46016785c2a00f.jpg",
+        "57f6358af5f6f9fb6a3e8ef10eea8ede.jpg"
+    ];
+
+    let currentIndex = Math.floor(Math.random() * images.length);
+    const slider = document.getElementById("slider");
+    const bg = document.getElementById("bg");
+
+    // Initial load
+    slider.src = images[currentIndex];
+    bg.src = images[currentIndex];
+
+    // Slideshow
+    setInterval(() => {
+        slider.style.opacity = 0;
+
+        setTimeout(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            slider.src = images[currentIndex];
+            bg.src = images[currentIndex];
+            slider.style.opacity = 1;
+        }, 400);
+
+    }, 2000);
+
+    // Click counter (local)
+    let clicks = localStorage.getItem("clicks") || 0;
+    document.getElementById("clickCount").innerText = "Clicks: " + clicks;
+
+    function goLink() {
+        clicks++;
+        localStorage.setItem("clicks", clicks);
+        window.location.href = "https://watchnow.site/jjlCb";
+    }
+</script>
+
+</body>
+</html>
